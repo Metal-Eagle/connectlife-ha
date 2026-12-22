@@ -1,4 +1,4 @@
-import async_timeout
+import asyncio
 import logging
 from collections.abc import Iterable, Mapping
 from datetime import timedelta
@@ -63,7 +63,7 @@ class ConnectLifeCoordinator(DataUpdateCoordinator[dict[str, ConnectLifeApplianc
             # Note: aiohttp.ClientError is already handled by the data update
             # coordinator. TimeoutError is retried here so the UI gets the
             # same user-facing retry message as other ConnectLife API errors.
-            async with async_timeout.timeout(30):
+            async with asyncio.timeout(30):
                 await self.api.get_appliances()
                 self.error_count = 0
             terms_accepted(self.hass, self.config_entry)
